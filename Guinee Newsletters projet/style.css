@@ -1,0 +1,235 @@
+/* --- RESET & VARIABLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #111111;    /* Noir profond pour le texte et le style éditorial */
+    --accent-color: #E60023;     /* Rouge vif pour les badges et boutons */
+    --bg-light: #F9F9F9;         /* Fond des sections secondaires */
+    --text-muted: #666666;       /* Texte secondaire */
+    --border-color: #E5E5E5;     /* Bordures fines */
+} 
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--primary-color);
+    background-color: #ffffff;
+    line-height: 1.6;
+} 
+
+a {
+    text-decoration: none;
+    color: inherit;
+} 
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+} 
+
+/* --- HEADER & NAVIGATION --- */
+header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 100;
+} 
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+} 
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+} 
+
+.logo span {
+    color: var(--accent-color);
+} 
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+} 
+
+nav ul li a {
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+} 
+
+nav ul li a:hover {
+    color: var(--accent-color);
+} 
+
+.btn-subscribe {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: background 0.2s;
+} 
+
+.btn-subscribe:hover {
+    background-color: var(--accent-color);
+} 
+
+/* --- HERO SECTION (A LA UNE) --- */
+.hero-section {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border-color);
+} 
+
+.featured-article {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+} 
+
+.article-img-placeholder {
+    background-color: #EEEEEE;
+    height: 400px;
+    width: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: 500;
+} 
+
+.badge {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+    border-radius: 2px;
+} 
+
+.featured-title {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+} 
+
+.featured-excerpt {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 20px;
+} 
+
+/* --- MAIN CONTENT & SIDEBAR --- */
+.main-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    padding: 50px 0;
+} 
+
+.section-title {
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 10px;
+} 
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+} 
+
+.card-img {
+    background-color: #EEEEEE;
+    height: 200px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+} 
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+} 
+
+/* SIDEBAR / NEWSLETTER */
+.sidebar-box {
+    background-color: var(--bg-light);
+    padding: 30px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+} 
+
+.sidebar-box h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 700;
+} 
+
+.newsletter-form input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
+} 
+
+.newsletter-form button {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s;
+} 
+
+.newsletter-form button:hover {
+    background-color: var(--accent-color);
+} 
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .featured-article, .main-layout {
+        grid-template-columns: 1fr;
+    }
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+    nav {
+        display: none; /* Simplification mobile pour le template */
+    }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - Newsletters</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #fcfcfc;
+        }
+        .btn-delete {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+        .no-data {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 30px;
+            font-style: italic;
+        }
+        .refresh-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .refresh-btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-area">
+            <h1>Tableau de Bord des Abonnés</h1>
+            <button class="refresh-btn" onclick="fetchSubscribers()">Actualiser 🔄</button>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Adresse Email</th>
+                    <th>Date d'inscription</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="subscribers-table">
+                <!-- Les lignes de la base de données SQLite apparaîtront ici -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Adresse de ton serveur Flask local
+        const API_URL = "http://127.0.0.1:5000/api/subscribers";
+
+        // 1. Fonction pour récupérer et afficher la liste des abonnés
+        async function fetchSubscribers() {
+            const tbody = document.getElementById('subscribers-table');
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align: center;">Chargement des données...</td></tr>';
+            
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                
+                if (data.status === "success") {
+                    tbody.innerHTML = ""; // Vide le tableau
+                    
+                    if (data.subscribers.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="4" class="no-data">Aucun abonné enregistré pour le moment. </td></tr>';
+                        return;
+                    }
+                    
+                    // On parcourt les abonnés et on les injecte dans le HTML
+                    data.subscribers.forEach(sub => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>#${sub.id}</td>
+                            <td><strong>${sub.email}</strong></td>
+                            <td>${new Date(sub.created_at).toLocaleString('fr-FR')}</td>
+                            <td>
+                                <button class="btn-delete" onclick="deleteSubscriber(${sub.id})">Supprimer 🗑️</button>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    alert("Erreur : " + data.message);
+                }
+            } catch (error) {
+                console.error("Erreur de connexion API :", error);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="no-data" style="color: #e74c3c; font-weight: bold;">
+                            Impossible de contacter le serveur Python.<br>
+                            Vérifie que ton terminal VS Code tourne bien sur le port 5000 !
+                        </td>
+                    </tr>`;
+            }
+        }
+
+        // 2. Fonction pour supprimer un abonné par son ID
+        async function deleteSubscriber(id) {
+            if (confirm(`Voulez-vous vraiment supprimer l'abonné #${id} ?`)) {
+                try {
+                    const response = await fetch(`${API_URL}/${id}`, {
+                        method: 'DELETE'
+                    });
+                    const data = await response.json();
+                    
+                    if (data.status === "success") {
+                        alert(data.message);
+                        fetchSubscribers(); // Recharge la liste mise à jour
+                    } else {
+                        alert("Erreur lors de la suppression : " + data.message);
+                    }
+                } catch (error) {
+                    alert("Erreur réseau lors de la suppression.");
+                }
+            }
+        }
+
+        // Charger automatiquement la liste au chargement de la page
+        window.onload = fetchSubscribers;
+    </script>
+</body>
+</html>
